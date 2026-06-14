@@ -1,0 +1,244 @@
+:root{
+  --bg:#0f1020; --card:#1b1d35; --card2:#23264a; --accent:#7c5cff; --accent2:#5b8cff;
+  --good:#36d399; --bad:#f87272; --warn:#fbbd23; --text:#e8e8f5; --muted:#9aa0c3;
+  --line:#2c2f55;
+}
+*{box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{margin:0;background:radial-gradient(circle at 20% 0%,#1a1c3a,#0f1020 60%);color:var(--text);min-height:100vh}
+.wrap{max-width:880px;margin:0 auto;padding:22px 16px 70px}
+a{color:var(--accent2);cursor:pointer}
+
+h1{font-size:30px;margin:0 0 2px;text-align:center}
+.sub{text-align:center;color:var(--muted);margin-bottom:18px;font-size:14px}
+h2{margin:0 0 14px}
+h3{margin:0 0 10px}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px;cursor:pointer}
+.brand span{color:var(--accent)}
+.topbtns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* chips / hud */
+.hud{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13px;min-width:84px;text-align:center}
+.chip b{display:block;font-size:17px;margin-top:2px}
+
+/* cards & buttons */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.35);margin-bottom:16px}
+button{cursor:pointer;border:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;transition:transform .08s,filter .15s;color:#fff;background:var(--card2)}
+button:active{transform:translateY(1px)}
+button:hover{filter:brightness(1.12)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.btn-primary{background:var(--accent)}
+.btn-accent{background:var(--accent2)}
+.btn-good{background:var(--good);color:#06281c}
+.btn-ghost{background:var(--card2)}
+.btn-sm{padding:7px 12px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* MODE GRID (home) */
+.modegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mode{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;transition:transform .1s,border-color .15s}
+.mode:hover{transform:translateY(-3px);border-color:var(--accent)}
+.mode .ic{font-size:26px}
+.mode h3{margin:8px 0 4px;font-size:17px}
+.mode p{margin:0;color:var(--muted);font-size:13px;line-height:1.4}
+.mode .badge{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700}
+.mode .badge.zero{background:var(--card);color:var(--muted)}
+
+/* progress / mastery bars */
+.mastery{display:flex;flex-direction:column;gap:9px}
+.mrow{display:flex;align-items:center;gap:10px;font-size:13px}
+.mrow .lbl{width:160px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{flex:1;height:10px;background:#15172e;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--bad),var(--warn),var(--good));transition:width .5s}
+.mrow .pct{width:78px;text-align:right;color:var(--muted);flex:none}
+.mrow.clickable{cursor:pointer;border-radius:8px;padding:2px 4px}
+.mrow.clickable:hover{background:var(--card2)}
+
+/* timer */
+.timerbar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.timerfill{height:100%;width:100%;background:linear-gradient(90deg,var(--good),var(--warn),var(--bad));transition:width 1s linear}
+
+/* quiz */
+.cat{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;margin-bottom:12px;letter-spacing:.5px}
+.diff{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;margin:0 0 12px 8px;letter-spacing:.5px}
+.diff.easy{background:rgba(54,211,153,.18);color:var(--good);border:1px solid var(--good)}
+.diff.medium{background:rgba(251,189,35,.18);color:var(--warn);border:1px solid var(--warn)}
+.diff.hard{background:rgba(248,114,114,.18);color:var(--bad);border:1px solid var(--bad)}
+.bookmark{float:right;font-size:20px;cursor:pointer;user-select:none;opacity:.6}
+.bookmark.on{opacity:1}
+pre{background:#0c0d1c;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:14px;line-height:1.5;margin:0 0 16px}
+code{font-family:'Fira Code','Consolas',monospace;color:#d7dcff}
+
+/* JS syntax highlighting (VS Code-ish dark) */
+.tok-comment{color:#6a9955;font-style:italic}
+.tok-string{color:#ce9178}
+.tok-number{color:#b5cea8}
+.tok-keyword{color:#569cd6}
+.tok-literal{color:#4fc1ff}
+.tok-builtin{color:#4ec9b0}
+.tok-fn{color:#dcdcaa}
+.tok-op{color:#c7c7d1}
+pre.code{margin:12px 0}
+.qtext{font-weight:600;margin-bottom:12px}
+input[type=text]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #3a3e6e;background:#11132a;color:var(--text);font-size:15px;margin-bottom:12px}
+input[type=text]:focus{outline:none;border-color:var(--accent)}
+
+.reveal{margin-top:16px;border-radius:12px;padding:16px;display:none}
+.reveal.correct{background:rgba(54,211,153,.12);border:1px solid var(--good)}
+.reveal.wrong{background:rgba(248,114,114,.12);border:1px solid var(--bad)}
+.reveal.timeout{background:rgba(251,189,35,.12);border:1px solid var(--warn)}
+.reveal h3{margin:0 0 8px}
+.ans{font-family:'Fira Code',monospace;background:#0c0d1c;padding:8px 12px;border-radius:8px;display:inline-block;margin:6px 0;color:#9affc8}
+.why{color:var(--muted);line-height:1.55;margin-top:8px}
+.deepbox{margin-top:14px;background:#0c0d1c;border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px;color:#c8cdf0;line-height:1.65;font-size:14px;display:none}
+.deepbox b{color:#fff}
+.srshint{margin-top:10px;font-size:12px;color:var(--muted)}
+kbd{font-family:'Fira Code',monospace;background:#1b1d35;padding:1px 6px;border-radius:5px;color:#9affc8;font-size:.92em}
+
+/* rule card */
+.rulecard .golden{background:rgba(124,92,255,.14);border:1px solid var(--accent);border-radius:10px;padding:12px 14px;font-weight:600;margin-bottom:14px;line-height:1.5}
+.rulebody{line-height:1.7;font-size:15px}
+.rulebody ul{margin:8px 0;padding-left:22px}
+.rulebody li{margin:6px 0}
+.rulebody table{width:100%;border-collapse:collapse;margin:8px 0}
+.rulebody td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;font-size:14px}
+.rulebody td:first-child{white-space:nowrap;width:1%}
+
+/* stats */
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat .num{font-size:24px;font-weight:800}
+.stat .lbl{color:var(--muted);font-size:12px;margin-top:4px}
+.danger{color:var(--bad)}
+
+/* toast & sound toggle */
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;padding:12px 22px;border-radius:30px;font-weight:700;opacity:0;transition:opacity .3s,top .3s;pointer-events:none;z-index:50;text-align:center}
+.toast.show{opacity:1;top:30px}
+.soundtoggle{position:fixed;top:14px;right:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;cursor:pointer;z-index:40}
+
+/* end screen */
+.end{text-align:center;padding:26px}
+.belt-big{font-size:60px;margin:8px 0}
+.hidden{display:none}
+.small{font-size:13px;color:var(--muted)}
+.center{text-align:center}
+.muted{color:var(--muted)}
+
+/* MCQ options */
+.mcq{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.opt{text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--text);
+  padding:12px 14px;border-radius:10px;font-family:'Fira Code',monospace;font-size:14px;white-space:pre-wrap}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .key{display:inline-block;width:24px;font-weight:800;color:var(--accent)}
+.opt.correct{background:rgba(54,211,153,.18);border-color:var(--good)}
+.opt.wrong{background:rgba(248,114,114,.18);border-color:var(--bad)}
+
+/* order chips */
+.orderbuild{min-height:46px;border:1px dashed var(--line);border-radius:10px;padding:8px;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px}
+.orderpool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.otok{background:var(--card2);border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:8px;
+  font-family:'Fira Code',monospace;font-size:14px}
+.otok:hover{border-color:var(--accent)}
+.orderbuild .otok{background:var(--accent);border-color:var(--accent);color:#fff}
+.orderbuild .num{font-weight:800;opacity:.7;margin-right:6px}
+
+/* confidence */
+.confrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.conf{background:var(--card2);border:1px solid var(--line);color:var(--text);padding:7px 12px;font-size:13px;border-radius:20px}
+.conf.sel{background:var(--accent);border-color:var(--accent)}
+
+/* settings */
+.setting{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:14px;cursor:pointer}
+.setting input{width:18px;height:18px;accent-color:var(--accent)}
+
+/* filter chips */
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.fchip{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer}
+.fchip.active{background:var(--accent);border-color:var(--accent)}
+
+/* code blocks scroll smoothly on touch */
+pre{-webkit-overflow-scrolling:touch}
+
+/* practice problems */
+.plist{display:flex;flex-direction:column;gap:10px}
+.pitem{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.pitem.done{opacity:.62}
+.pitem.done .ptitle{text-decoration:line-through}
+.prow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pcheck{width:18px;height:18px;accent-color:var(--good);flex:none;cursor:pointer}
+.prow .diff{margin:0}
+.psrc{font-size:15px;flex:none}
+.ptitle{flex:1;min-width:140px;font-weight:600;font-size:14px}
+.pshow{flex:none;white-space:nowrap}
+.pprompt{color:var(--muted);font-size:13px;line-height:1.5;margin:8px 0 0}
+.pitem pre{margin-top:10px}
+
+/* on the practice show-solution button, push to the right on wide screens */
+.pshow{margin-left:auto}
+
+/* ============================================================
+   RESPONSIVE / MOBILE
+   ============================================================ */
+@media (max-width:600px){
+  .wrap{padding:14px 12px 76px}
+  h1{font-size:23px}
+  h2{font-size:19px}
+  .sub{font-size:13px}
+
+  /* top bar: brand on its own line, buttons fill the width evenly */
+  .topbar{flex-direction:column;align-items:stretch;gap:10px}
+  .brand{text-align:center;font-size:22px}
+  .topbtns{justify-content:center}
+  .topbtns button{flex:1 1 auto}
+
+  /* hud chips wrap to a tidy grid */
+  .hud{gap:8px}
+  .chip{min-width:0;flex:1 1 30%;padding:7px 8px;font-size:12px}
+  .chip b{font-size:15px}
+
+  .card{padding:16px;border-radius:14px}
+
+  /* one column of mode cards */
+  .modegrid{grid-template-columns:1fr;gap:10px}
+  .mode{padding:15px}
+
+  /* mastery rows: full-width label, bar + pct below */
+  .mrow{flex-wrap:wrap}
+  .mrow .lbl{width:100%}
+  .mrow .bar{flex:1 1 auto}
+
+  /* action rows: buttons grow to fill, easier tap targets */
+  .row{gap:8px}
+  .row button{flex:1 1 auto}
+
+  /* code + options a touch smaller */
+  pre{font-size:12.5px;padding:13px;line-height:1.45}
+  .opt{font-size:13px;padding:11px 12px}
+  .ans{font-size:13px;word-break:break-word}
+
+  /* stats grid: two snug columns */
+  .statgrid{grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px}
+  .stat .num{font-size:20px}
+
+  /* tables in rule/theory bodies scroll instead of overflowing */
+  .rulebody table{display:block;overflow-x:auto;white-space:nowrap}
+
+  /* practice rows: title and reveal button stack under the badges */
+  .ptitle{flex:1 1 100%;order:3;min-width:0}
+  .pshow{flex:1 1 100%;order:4;margin-left:0}
+
+  /* sound toggle to the bottom corner so it never covers the nav */
+  .soundtoggle{top:auto;bottom:14px;right:14px}
+
+  /* toast spans nicely on small screens */
+  .toast{left:12px;right:12px;transform:none;width:auto}
+  .toast.show{top:16px}
+}
+
+@media (max-width:380px){
+  .chip{flex:1 1 45%}
+  h1{font-size:21px}
+}
